@@ -1,0 +1,33 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">TODO List</h1>
+    <a href="{% url 'app:task-create' %}" class="btn btn-primary">Add Task</a>
+</div>
+<div class="list-group">
+    {% for task in task_list %}
+    <div class="list-group-item">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-1">{{ task.content }}</h5>
+            <a href="{% url 'app:toggle-task' task.pk %}" class="btn btn-sm btn-info">
+                {% if task.is_completed %}Undo{% else %}Complete{% endif %}
+            </a>
+        </div>
+        <p>Status: <span class="{% if task.is_completed %}text-success{% else %}text-danger{% endif %}">
+            {% if task.is_completed %}Done{% else %}Not done{% endif %}
+        </span></p>
+        <p>Created: {{ task.created_at }}</p>
+        {% if task.deadline %}<p>Deadline: {{ task.deadline }}</p>{% endif %}
+        <p class="text-muted fw-bold ">Tags:
+            {% for tag in task.tags.all %}
+                <span>{{ tag.name }}</span>
+            {% empty %}
+                <span class="text-muted">No tags</span>
+            {% endfor %}
+            <a href="{% url 'app:task-update' task.pk %}">Update</a>
+            <a href="{% url 'app:task-delete' task.pk %}">Delete</a>
+        </p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
